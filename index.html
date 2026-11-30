@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal { opacity: 1; transform: none; } .card.is-extra { display: flex; }</style></noscript>
+<noscript><style>.reveal { opacity: 1; transform: none; } .card.is-extra { display: flex; } .about-grid.is-clipped p:nth-child(n + 2) { display: block; }</style></noscript>
 </head>
 <body>
 <header class="site-head">
@@ -72,10 +72,14 @@
 
   <section id="about" class="about reveal">
     <h2 class="sec-title">About</h2>
-    <div class="about-grid">
-      <p>I started out as a print designer and drifted into the browser because it was the only medium that pushed back. These days I spend most of my time on component libraries, data-dense screens and the small interaction details that decide whether a product feels trustworthy.</p>
-      <p>I work close to the platform. No build step unless the team needs one, no abstractions I cannot explain, and no animation that fights the user. When I am not writing CSS I am teaching it, usually to designers who are tired of waiting for tickets to close.</p>
+    <div class="about-grid is-clipped" id="aboutGrid">
+      <p>Front-end developer with five years of production experience covering the full software development lifecycle — discovery and requirements gathering, technical design and estimation, iterative build, code review, QA, deployment and post-launch iteration. I work in cross-functional teams with designers, back-end engineers and product stakeholders, translating Figma handoffs and written specifications into accessible, performant interfaces built with HTML, CSS and JavaScript, and with React, Vue, Nuxt and Tailwind where a product calls for them. I care about design systems, data-dense dashboards and the small interaction details that decide whether a product feels trustworthy.</p>
+      <p>On the engineering side I build and maintain component libraries and design systems with tokenised colour, type and spacing scales, so a team ships consistent UI without re-deciding the basics every sprint. I write unit and integration tests, wire up linting and continuous integration, and treat a performance budget — Lighthouse, Core Web Vitals, bundle size — as a release gate rather than an afterthought. Accessibility is part of the definition of done: semantic markup, a correct focus order, keyboard paths, ARIA where it earns its place, and contrast checked against WCAG 2.2 AA.</p>
+      <p>I am comfortable in the Agile ceremonies — sprint planning, daily stand-ups, backlog grooming, sprint review and retrospective — and I estimate and decompose stories into small pull requests that are cheap to review. Reviews are where I am most useful to a team: catching edge cases, naming risks, and leaving suggestions that make the next change cheaper. I write the documentation that survives me — README files, component guidelines, handover notes — and I keep stakeholders updated in plain language, flagging scope and timeline trade-offs early rather than at the deadline.</p>
+      <p>I mentor and pair regularly — reviewing juniors' pull requests, walking designers through what the browser will and will not do, and writing the internal docs and component guidelines that keep a team moving after I have moved on. Most of my work has come through referrals, which is the only growth metric I trust.</p>
+      <p>I started in print design and moved into the browser because it was the only medium that pushed back, and I still teach CSS to designers who are tired of waiting for tickets to close. I work close to the platform: no build step unless the team needs one, no abstraction I cannot explain, and no animation that fights the user.</p>
     </div>
+    <button class="btn btn-ghost show-more" id="aboutMore" type="button" aria-expanded="false" aria-controls="aboutGrid">Read more</button>
   </section>
 
   <section id="skills" class="skills reveal">
@@ -154,60 +158,69 @@
 
   <section id="projects" class="projects reveal">
     <h2 class="sec-title">Selected work</h2>
-    <p class="sec-lede">Six projects I picked to show the range — every one of them has a live demo and the source.</p>
+    <p class="sec-lede">Seven projects I picked to show the range — a live demo for every one, with the source alongside.</p>
     <div class="project-grid">
       <article class="card">
-        <h3>Atlas Console</h3>
-        <p>A dark logistics control room with simulated fleet telemetry, live canvas charts, filtering and an incident feed.</p>
-        <ul class="tags"><li>Canvas</li><li>Dashboard</li><li>Vanilla JS</li></ul>
+        <h3>Prime</h3>
+        <p>An independent digital development studio site — services, selected work and contact — with per-page Open Graph images so every route unfurls correctly.</p>
+        <ul class="tags"><li>Studio site</li><li>SEO</li><li>Open Graph</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/atlas-console/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/atlas-console" target="_blank" rel="noopener">Source</a>
+          <a href="https://prime-azure-eight.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/prime" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
       <article class="card">
-        <h3>Ledger</h3>
-        <p>An offline-first accounting workspace with a clear ledger, summaries and CSV or JSON import and export.</p>
-        <ul class="tags"><li>Offline first</li><li>localStorage</li><li>Data export</li></ul>
+        <h3>Ramadan Companion</h3>
+        <p>A companion for the holy month — prayer, fasting, Quran reading and charity tracking, plus duas, recipes and daily reflections.</p>
+        <ul class="tags"><li>Seasonal</li><li>Content</li><li>SEO</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/ledger/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/ledger" target="_blank" rel="noopener">Source</a>
+          <a href="https://ramadan-frontend-blush.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/ramadan" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
       <article class="card">
-        <h3>Field Notes</h3>
-        <p>An installable field notebook with glove-sized controls, GPS tagging, dictation and offline storage.</p>
-        <ul class="tags"><li>PWA</li><li>Accessibility</li><li>Offline</li></ul>
+        <h3>codeIngot</h3>
+        <p>A learn-by-building platform with guided lessons, challenge tests and five complete capstone projects for HTML, CSS and JavaScript.</p>
+        <ul class="tags"><li>Nuxt</li><li>Firebase</li><li>TypeScript</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/field-notes/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/field-notes" target="_blank" rel="noopener">Source</a>
+          <a href="https://codeingot.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/codeIngot" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
       <article class="card">
-        <h3>Signal</h3>
-        <p>A 92-component design system reference with live specimens, copyable code, search, filters and a dark theme.</p>
-        <ul class="tags"><li>Design system</li><li>92 components</li><li>Tokens</li></ul>
+        <h3>SunGrid Energy</h3>
+        <p>An engineering-led solar company site for Nigerian homes and business — system design, product pages and a load-first preliminary quote.</p>
+        <ul class="tags"><li>Vue</li><li>Solar energy</li><li>SEO</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/signal/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/signal" target="_blank" rel="noopener">Source</a>
+          <a href="https://sungrid-gamma.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/SunGrid" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
       <article class="card">
-        <h3>Tempo</h3>
-        <p>A Web Audio metronome with tap tempo, subdivisions and a guided trainer that steps up speed bar by bar.</p>
-        <ul class="tags"><li>Web Audio</li><li>Practice trainer</li><li>Persistence</li></ul>
+        <h3>Vantage Motors</h3>
+        <p>A Nigerian car dealership with transparent naira pricing, detailed specifications, new arrivals and direct WhatsApp enquiries.</p>
+        <ul class="tags"><li>JavaScript</li><li>Inventory</li><li>WhatsApp</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/tempo/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/tempo" target="_blank" rel="noopener">Source</a>
+          <a href="https://dealership-omega.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/dealership" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
       <article class="card">
-        <h3>Contour</h3>
-        <p>An interactive SVG trail atlas with six routes, pan and zoom, saved routes, waypoints and hoverable elevation profiles.</p>
-        <ul class="tags"><li>SVG</li><li>Cartography</li><li>Interaction</li></ul>
+        <h3>Madrasah Al-Noor</h3>
+        <p>A community Islamic school teaching the Qur'an, Arabic and Islamic studies, with programmes, admissions enquiries and a teacher directory.</p>
+        <ul class="tags"><li>Vue</li><li>Education</li><li>Admissions</li></ul>
         <div class="card-links">
-          <a href="https://ayo-2010.github.io/contour/" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/contour" target="_blank" rel="noopener">Source</a>
+          <a href="https://madrasah-murex.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/madrasah" target="_blank" rel="noopener">Source</a>
+        </div>
+      </article>
+      <article class="card">
+        <h3>DARS School &amp; Madrasah</h3>
+        <p>One institution with two paths — a morning school for formal academics and an evening madrasah for Qur'an, Arabic and Islamic studies.</p>
+        <ul class="tags"><li>TypeScript</li><li>Education</li><li>Madrasah</li></ul>
+        <div class="card-links">
+          <a href="https://dars-pink-two.vercel.app" target="_blank" rel="noopener">Live demo</a>
+          <a href="https://github.com/Ayo-2010/DARS" target="_blank" rel="noopener">Source</a>
         </div>
       </article>
     </div>
@@ -215,17 +228,8 @@
 
   <section id="github" class="projects reveal">
     <h2 class="sec-title">From GitHub</h2>
-    <p class="sec-lede">Forty-five more repositories from <a href="https://github.com/Ayo-2010" target="_blank" rel="noopener">github.com/Ayo-2010</a> — live demos where a project has been deployed, source for every one.</p>
+    <p class="sec-lede">Forty-four more repositories from <a href="https://github.com/Ayo-2010" target="_blank" rel="noopener">github.com/Ayo-2010</a> — live demos where a project has been deployed, source for every one.</p>
     <div class="project-grid" id="githubGrid">
-      <article class="card">
-        <h3>codeIngot</h3>
-        <p>A learn-by-building platform with lessons, runnable code and progress tracking, built on Nuxt and Firebase.</p>
-        <ul class="tags"><li>Nuxt</li><li>Firebase</li><li>TypeScript</li></ul>
-        <div class="card-links">
-          <a href="https://codeingot.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a href="https://github.com/Ayo-2010/codeIngot" target="_blank" rel="noopener">Source</a>
-        </div>
-      </article>
       <article class="card">
         <h3>MedCore</h3>
         <p>A hospital website for Lagos with departments, doctors, appointment booking and a patient portal.</p>
@@ -637,22 +641,22 @@
 
   <section id="timeline" class="timeline reveal">
     <h2 class="sec-title">Experience</h2>
-    <p class="sec-lede">I am mostly a freelance developer, working directly with clients and small teams. A few of these engagements have run side by side, which is why some of the dates below overlap.</p>
+    <p class="sec-lede">I am mostly a freelance developer, engaged directly by clients and small product teams rather than through an agency. Several of these engagements have run side by side — which is why some of the dates overlap — and each carried the same expectation: own the front end end to end, work inside the team's process, and ship interfaces that survive contact with real users.</p>
     <ol class="timeline-list">
       <li>
         <span class="when">2025 — 2026</span>
         <h3>Frontend developer · Crinsol</h3>
-        <p>Turned product designs into responsive, accessible front ends, kept the shared component code tidy and helped ship features from plan to launch.</p>
+        <p>Owned front-end delivery across the software development lifecycle — from kickoff, estimation and story breakdown through implementation, code review, QA and staged release. Built responsive, accessible product interfaces in HTML, CSS and JavaScript, and kept the shared component library disciplined so each subsequent feature cost less to build. Worked inside the team's Agile cycle: sprint planning, daily stand-ups, backlog refinement, review and retrospective. Collaborated daily with designers, back-end developers and the product owner to settle scope, surface risks early and hold the release date. Where a design was ambiguous I raised it in planning rather than guessing, and kept a short record of decisions so the next developer inherited context instead of archaeology.</p>
       </li>
       <li>
         <span class="when">2024 — present</span>
         <h3>Frontend developer · Al-Khayr Services</h3>
-        <p>Build and maintain the company website and its service pages, and keep rolling out new sections, content pages and performance improvements.</p>
+        <p>Responsible for the company website as a living product rather than a one-off build — planning and shipping new service pages, landing pages and content sections on a rolling basis, and maintaining everything already in production. Ran the full lifecycle on each change: requirements, implementation, cross-browser and assistive-technology testing, deployment and post-release monitoring, while protecting Core Web Vitals, semantic structure and search visibility. Act as the single point of contact between the business and the build, turning plain-language requests into scoped, scheduled and estimable work. Ownership also covers the SEO fundamentals — metadata, structured data, sitemaps and internal linking — so the site keeps earning visibility without paid acquisition.</p>
       </li>
       <li>
         <span class="when">2020 — 2025</span>
         <h3>Frontend developer · Yomlinks</h3>
-        <p>Spent five years building client websites and training platforms in HTML, CSS and JavaScript, from Figma handoff through to launch, maintenance and handover.</p>
+        <p>Five years building client websites, dashboards and training platforms end to end: translating Figma handoffs and written briefs into production front ends, integrating third-party APIs and CMS content, and carrying each project from initial estimate through development, review, QA, launch and ongoing maintenance. Introduced version control and a review discipline to the team, built reusable component code across a varied client roster, and wrote the handover documentation and client training that kept sites maintainable after launch. Worked directly with clients and non-technical stakeholders, translating requirements into technical decisions and managing expectations on scope, cost and timeline. That run covered everything from single-page marketing sites to multi-role training platforms, which is where I learned to estimate honestly and to say no to scope that would not survive the deadline.</p>
       </li>
     </ol>
   </section>

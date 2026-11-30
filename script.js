@@ -223,6 +223,17 @@ if (showMoreBtn && githubGrid) {
   });
 }
 
+var aboutGrid = document.getElementById('aboutGrid');
+var aboutBtn = document.getElementById('aboutMore');
+
+if (aboutGrid && aboutBtn) {
+  aboutBtn.addEventListener('click', function () {
+    var clipped = aboutGrid.classList.toggle('is-clipped');
+    aboutBtn.setAttribute('aria-expanded', clipped ? 'false' : 'true');
+    aboutBtn.textContent = clipped ? 'Read more' : 'Read less';
+  });
+}
+
 setupReveal();
 setupSkills();
 setupNavHighlight();
