@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/chat.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/chat(.*)", "dest": "/api/chat.js" },
+    { "src": "^/resume/?$", "dest": "/resume/index.html" },
+    { "src": "^/resume/(.*)", "dest": "/resume/$1" },
+    { "src": "^/tailor/?$", "dest": "/tailor/index.html" },
+    { "src": "^/tailor/(.*)", "dest": "/tailor/$1" },
+    { "src": "^/(.*\\..+)$", "dest": "/$1" },
+    { "src": "^/(.*)/?$", "dest": "/$1/index.html" }
+  ]
+}
