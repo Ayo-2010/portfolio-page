@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  /* Guards against hosts that serve a directory URL without redirecting:
+     a missing trailing slash would make resume.css and resume.js resolve
+     one level too high. Skip anything that already ends in a slash or
+     looks like a file. */
+  (function () {
+    var p = location.pathname;
+    if (/\/$/.test(p) || /\.[a-z0-9]+$/i.test(p)) return;
+    location.replace(p + '/' + location.search + location.hash);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Abdulwahab · Resume</title>
+<meta name="description" content="Resume of Abdullah Abdulwahab, front-end developer in Nigeria — production experience across the full software development lifecycle, skills and selected work.">
+<link rel="canonical" href="https://ayo-2010.github.io/portfolio-page/resume/">
+<meta name="theme-color" content="#f4f5f0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdullah Abdulwahab · Resume">
+<meta property="og:description" content="Front-end developer in Nigeria — experience across the full software development lifecycle, skills and selected work.">
+<meta property="og:url" content="https://ayo-2010.github.io/portfolio-page/resume/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="resume.css">
+<noscript><style>#loading { display: none; }</style></noscript>
+</head>
+<body>
+<div class="bar no-print">
+  <a class="back" href="../">← Portfolio</a>
+  <button id="printBtn" type="button">Print / Save as PDF</button>
+</div>
+
+<main id="resume" class="sheet" aria-busy="true">
+  <p id="loading" class="loading">Building this resume from the portfolio…</p>
+  <noscript>
+    <h1>Abdullah Abdulwahab</h1>
+    <p class="role">Front-end developer · aspiring full-stack · Nigeria</p>
+    <p class="fallback"><strong>JavaScript is switched off.</strong> This resume is assembled live from the portfolio page, so it cannot be built without scripting. The portfolio carries exactly the same content.</p>
+    <p><a href="../">Open the portfolio instead</a></p>
+  </noscript>
+</main>
+
+<script src="resume-data.js"></script>
+<script src="resume.js"></script>
+</body>
+</html>

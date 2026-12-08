@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+  /* Guards against hosts that serve a directory URL without redirecting. */
+  (function () {
+    var p = location.pathname;
+    if (/\/$/.test(p) || /\.[a-z0-9]+$/i.test(p)) return;
+    location.replace(p + '/' + location.search + location.hash);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Abdulwahab · Tailored resume</title>
+<meta name="description" content="Rewrite this resume's summary, experience wording and skill order to match a job description — using your own AI API key, in your browser.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f5f0">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../resume/resume.css">
+<link rel="stylesheet" href="tailor.css">
+<noscript><style>#loading { display: none; }</style></noscript>
+</head>
+<body>
+<div class="bar no-print">
+  <a class="back" href="../">← Portfolio</a>
+  <div class="bar-actions">
+    <button id="resetBtn" type="button" hidden>Reset</button>
+    <button id="printBtn" type="button">Print / Save as PDF</button>
+  </div>
+</div>
+
+<main class="tailor-grid">
+  <form id="tailorForm" class="panel no-print" novalidate>
+    <h1 class="panel-title">Tailor this resume to a job description</h1>
+    <p class="panel-lede">Paste the posting. The AI rewrites the summary, rephrases each experience entry toward the role and reorders the skills — without inventing a single fact.</p>
+
+    <label class="field">
+      <span>Job description</span>
+      <textarea id="jd" name="jd" rows="12" placeholder="Paste the full job posting here — responsibilities, requirements, keywords…" required></textarea>
+    </label>
+
+    <details class="settings">
+      <summary>API settings</summary>
+      <label class="field">
+        <span>Provider</span>
+        <select id="provider" name="provider"></select>
+      </label>
+      <label class="field" id="baseField" hidden>
+        <span>Base URL</span>
+        <input id="base" name="base" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select id="modelSelect" name="modelSelect"></select>
+      </label>
+      <label class="field" id="modelField" hidden>
+        <span>Model id</span>
+        <input id="model" name="model" type="text" placeholder="exactly as the provider names it" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>API key</span>
+        <input id="key" name="key" type="password" placeholder="sk-…" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="key-note">Pick <strong>Other</strong> in either list to type your own base URL or model id — any OpenAI-compatible endpoint works. Your key is kept in this browser's localStorage and sent only to the endpoint you choose — never committed to the repo, never used by anyone else.</p>
+    </details>
+
+    <button class="go" id="tailorBtn" type="submit">Tailor resume</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="preview">
+    <main id="resume" class="sheet" aria-busy="true">
+      <p id="loading" class="loading">Building this resume from the portfolio…</p>
+      <noscript>
+        <h1>Abdullah Abdulwahab</h1>
+        <p class="role">Front-end developer · aspiring full-stack · Nigeria</p>
+        <p class="fallback"><strong>JavaScript is switched off.</strong> Tailoring a resume happens entirely in the browser, so this page needs scripting. The <a href="../resume/">plain resume</a> needs it too.</p>
+      </noscript>
+    </main>
+  </div>
+</main>
+
+<script src="../resume/resume-data.js"></script>
+<script src="tailor.js"></script>
+</body>
+</html>

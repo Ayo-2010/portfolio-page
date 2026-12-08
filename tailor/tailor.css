@@ -1,0 +1,172 @@
+/* /tailor — reuses ../resume/resume.css tokens and sheet styles, adds the
+   two-pane layout: form on the left, live resume preview on the right. */
+
+.tailor-grid {
+  width: min(100% - 32px, 1240px);
+  margin-inline: auto;
+  display: grid;
+  gap: 26px;
+  grid-template-columns: 1fr;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 980px) {
+  .tailor-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+}
+
+.bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.bar button[hidden] { display: none; }
+
+/* ---------- form panel ---------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 980px) {
+  /* Sticky, but capped to the viewport: the panel is taller than most
+     screens, and without the cap everything below the fold (API key,
+     Tailor button) would be unreachable — sticky content cannot be
+     scrolled to. The overflow only appears when it actually overflows. */
+  .panel {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+}
+
+.panel-title {
+  font-family: var(--head);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.panel-lede {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* The form's grid display would otherwise beat the UA rule for [hidden]. */
+[hidden] { display: none !important; }
+
+.field { display: grid; gap: 6px; }
+
+.field > span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.field textarea,
+.field input,
+.field select {
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  width: 100%;
+  resize: vertical;
+  transition: border-color 0.18s ease;
+}
+
+.field select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+
+.field textarea { min-height: 190px; line-height: 1.5; }
+
+.field textarea:focus,
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent-deep);
+}
+
+.field textarea::placeholder,
+.field input::placeholder { color: var(--muted); opacity: 0.7; }
+
+.settings {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 12px;
+  background: var(--bg);
+}
+
+.settings summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+
+.key-note { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
+
+
+
+.go {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.go:hover { filter: brightness(1.06); }
+.go:active { transform: translateY(1px); }
+
+.go:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.go[disabled] { opacity: 0.6; cursor: progress; }
+
+.status { margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--muted); min-height: 1.2em; }
+.status.is-error { color: #b4451f; }
+.status.is-ok { color: var(--accent-deep); }
+
+/* ---------- preview ---------- */
+
+.preview { min-width: 0; }
+
+.preview .sheet { width: 100%; }
+
+/* ---------- print: the form never prints, only the resume ---------- */
+
+@media print {
+  .tailor-grid { display: block; width: auto; padding: 0; margin: 0; }
+  .preview { display: block; }
+  .panel { display: none !important; }
+}

@@ -13,6 +13,8 @@ A single page portfolio for front-end developer Abdullah Abdulwahab.
 - Compact list of further repositories and a link to the full GitHub profile
 - Timeline with three detailed experience entries and a marked rail
 - SEO and social metadata: description, canonical, Open Graph and Twitter card backed by a 1200×630 preview image
+- Printable resume at `/resume`, assembled live from this page's own markup so it can never fall out of date
+- `/tailor` rewrites the resume's summary, experience wording and skill order to fit a pasted job description via any OpenAI-compatible API — the key is stored in the browser only, and the model may reorder or rephrase but never invent facts
 - Contact form that validates on submit and confirms without leaving the page
 - Sections fade in on scroll, and prefers-reduced-motion disables every animation
 
@@ -28,6 +30,15 @@ styles.css
 script.js
 favicon.svg
 og-image.png
+resume/
+  index.html
+  resume.css
+  resume.js
+  resume-data.js
+tailor/
+  index.html
+  tailor.css
+  tailor.js
 ```
 
 ## Tech
