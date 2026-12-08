@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/api/chat(.*)", "dest": "/api/chat.js" },
+    { "src": "/styles.css", "dest": "/styles.css" },
+    { "src": "/script.js", "dest": "/script.js" },
+    { "src": "/favicon.svg", "dest": "/favicon.svg" },
+    { "src": "/og-image.png", "dest": "/og-image.png" },
+    { "src": "/resume/index.html", "dest": "/resume/index.html" },
+    { "src": "/resume/resume.css", "dest": "/resume/resume.css" },
+    { "src": "/resume/resume-data.js", "dest": "/resume/resume-data.js" },
+    { "src": "/resume/resume.js", "dest": "/resume/resume.js" },
+    { "src": "/tailor/index.html", "dest": "/tailor/index.html" },
+    { "src": "/tailor/tailor.css", "dest": "/tailor/tailor.css" },
+    { "src": "/tailor/tailor.js", "dest": "/tailor/tailor.js" },
+    { "src": "^/resume/?$", "dest": "/resume/index.html" },
+    { "src": "^/tailor/?$", "dest": "/tailor/index.html" },
+    { "src": "^/(.*)$", "dest": "/index.html" }
+  ]
+}
