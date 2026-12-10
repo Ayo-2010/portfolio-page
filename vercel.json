@@ -1,5 +1,20 @@
 {
   "version": 2,
+  "builds": [
+    { "src": "api/chat.js", "use": "@vercel/node" },
+    { "src": "tailor/index.html", "use": "@vercel/static" },
+    { "src": "tailor/tailor.css", "use": "@vercel/static" },
+    { "src": "tailor/tailor.js", "use": "@vercel/static" },
+    { "src": "resume/index.html", "use": "@vercel/static" },
+    { "src": "resume/resume.css", "use": "@vercel/static" },
+    { "src": "resume/resume-data.js", "use": "@vercel/static" },
+    { "src": "resume/resume.js", "use": "@vercel/static" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "styles.css", "use": "@vercel/static" },
+    { "src": "script.js", "use": "@vercel/static" },
+    { "src": "favicon.svg", "use": "@vercel/static" },
+    { "src": "og-image.png", "use": "@vercel/static" }
+  ],
   "routes": [
     { "src": "/api/chat(.*)", "dest": "/api/chat.js" },
     { "src": "^/tailor/?$", "dest": "/tailor/index.html" },
