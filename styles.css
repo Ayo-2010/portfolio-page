@@ -432,7 +432,7 @@ main > section { max-width: var(--max); margin: 0 auto; padding: clamp(56px, 9vw
 }
 
 .timeline-list h3 { font-size: 1.1rem; margin: 6px 0 6px; }
-.timeline-list p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 62ch; }
+.timeline-list p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 90ch; }
 
 .contact-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(24px, 5vw, 56px); }
 
