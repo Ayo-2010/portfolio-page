@@ -21,6 +21,14 @@ markup) and derives the résumé from it, so the CV cannot fall out of date.
 A separate tailor page adapts the résumé wording to a pasted job description
 while forbidding the model from adding facts.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Sticky header with section nav and a dark/light theme toggle.
