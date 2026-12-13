@@ -1,35 +1,77 @@
-# Abdullah Abdulwahab Portfolio
+# Abdullah Abdulwahab — Portfolio
 
-A single page portfolio for front-end developer Abdullah Abdulwahab.
+A dependency-free personal site for a front-end developer: a single-page
+portfolio, a printable résumé rebuilt from the page itself, and a
+job-description tailor that rephrases the résumé without inventing facts.
+
+[![Portfolio homepage](docs/preview.jpg)](https://ayo-2010.github.io/portfolio-page/)
+
+**Live:** https://ayo-2010.github.io/portfolio-page/
+
+> Static site with no build step. The `/tailor` page calls an optional
+> OpenAI-compatible API through `api/chat.js`; the key is entered in the browser
+> and never stored on the server.
+
+## The problem
+
+A developer's portfolio usually has to do three jobs at once — show the work,
+survive being printed as a CV, and answer "do you fit this role?" — but most
+templates do only the first. This site keeps one source of truth (the page
+markup) and derives the résumé from it, so the CV cannot fall out of date.
+A separate tailor page adapts the résumé wording to a pasted job description
+while forbidding the model from adding facts.
 
 ## Features
 
-- Sticky header with the name, section nav and a dark or light theme toggle
-- Editorial hero with a big headline, two buttons and a CSS-only orbital visual
-- About section with five paragraphs of keyword-rich copy — the first shown by default, the rest behind a Read more toggle
-- Seventeen skill bars — thirteen scored (React, Vue, Nuxt, Tailwind, Firebase, Supabase, SEO …) that fill to their percentage when scrolled into view, plus four marked "learning"
-- Selected work: seven project cards with tag chips, live demo and source links, with private repositories labelled instead of linked
-- "From GitHub" section showing seven repositories up front with a "Show 37 more" toggle for the remaining thirty-seven, each with live demo and source links
-- Compact list of further repositories and a link to the full GitHub profile
-- Timeline with three detailed experience entries and a marked rail
-- SEO and social metadata: description, canonical, Open Graph and Twitter card backed by a 1200×630 preview image
-- Printable resume at `/resume`, assembled live from this page's own markup so it can never fall out of date
-- `/tailor` rewrites the resume's summary, experience wording and skill order to fit a pasted job description via any OpenAI-compatible API — the key is stored in the browser only, and the model may reorder or rephrase but never invent facts
-- Contact form that validates on submit and confirms without leaving the page
-- Sections fade in on scroll, and prefers-reduced-motion disables every animation
+- Sticky header with section nav and a dark/light theme toggle.
+- Editorial hero with a large headline, two buttons and a CSS-only orbital visual.
+- About section with expandable copy.
+- Seventeen skill bars — thirteen scored, four marked "learning" — that fill on scroll.
+- Selected work: seven project cards with tag chips, live demo and source links,
+  with private repositories labelled instead of linked.
+- "From GitHub" section showing seven repositories up front with a "Show 37 more"
+  toggle for the rest.
+- Timeline with three experience entries.
+- SEO and social metadata: description, canonical, Open Graph and Twitter cards.
+- Printable résumé at `/resume`, assembled live from the page's own markup.
+- `/tailor` rewrites the résumé summary, experience wording and skill order to fit
+  a pasted job description via any OpenAI-compatible API — the key stays in the
+  browser, and the model may reorder or rephrase but never invent facts.
+- Contact form that validates and confirms without leaving the page.
+- Scroll-reveal animations that respect `prefers-reduced-motion`.
 
-## Running it
+## Tech
 
-Open `index.html` in a browser. There is no build step and no dependencies to install.
+Plain HTML, CSS and JavaScript — no framework, no build step, no runtime
+dependencies. A single serverless function (`api/chat.js`) proxies the optional
+tailor feature on Vercel. Fonts and icons are inline or system-provided.
+
+## Setup
+
+Open `index.html` in a browser. There is no build step and nothing to install.
+
+To run it the way it is deployed (including `/resume`, `/tailor` and
+`api/chat.js`), use the Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel dev
+```
+
+To enable the tailor locally, serve the site and provide an OpenAI-compatible
+endpoint and key on the `/tailor` page; the request goes through
+`api/chat.js`.
 
 ## Files
 
-```
+```text
 index.html
 styles.css
 script.js
 favicon.svg
 og-image.png
+api/
+  chat.js            # proxy for the optional résumé tailor
 resume/
   index.html
   resume.css
@@ -39,8 +81,11 @@ tailor/
   index.html
   tailor.css
   tailor.js
+vercel.json          # routes and static/build config
 ```
 
-## Tech
+## Deploy
 
-Plain HTML, CSS and JavaScript.
+The site is static and is published to GitHub Pages at the live URL above. A
+`vercel.json` is included for a Vercel deployment that also serves the résumé,
+the tailor and the chat proxy.
